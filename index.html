@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VELUM Studio — Editorial Atelier for Windows</title>
+  <link rel="icon" type="image/png" href="./velum-logo.png" />
+  <style>
+    :root {
+      --bg: #0b1121;
+      --card: rgba(20, 30, 52, 0.78);
+      --border: rgba(45, 212, 191, 0.22);
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #2dd4bf;
+      --accent: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(45, 212, 191, 0.12), transparent 45%),
+                  radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .topbar {
+      height: 3px;
+      background: linear-gradient(90deg, #d97706, #059669 38%, #0284c7 72%, #7c3aed);
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 24px 72px; }
+    nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: 0.4px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); }
+    .pill {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 99px; background: rgba(45,212,191,0.14); color: var(--emerald);
+      border: 1px solid var(--border);
+    }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--card);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px;
+      overflow: hidden;
+      margin-bottom: 42px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+    }
+    .hero h1 { font-size: 40px; line-height: 1.12; letter-spacing: -0.8px; margin: 14px 0 14px; }
+    .hero p { color: var(--muted); font-size: 15.5px; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px;
+      font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .hero-art {
+      width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1);
+      background: #ffffff; box-shadow: 0 18px 42px rgba(0,0,0,0.35);
+    }
+    .meta-strip { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-size: 12px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 42px; }
+    .card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: var(--border); transform: translateY(-2px); }
+    .card h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--emerald); }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 26px; } .hero h1 { font-size: 30px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <img src="./velum-logo.png" alt="VELUM Logo" />
+        <span>VELUM Studio</span>
+      </div>
+      <span class="pill">v2.0.0 · Windows 10/11 (x64)</span>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="pill">2.1 MB Native C++20 · Zero Ads · Zero AI</span>
+        <h1>The Editorial Atelier Built for Focused Writing.</h1>
+        <p>
+          A fast, 100% offline-first desktop word processor combining full <strong>.docx</strong>, native <strong>PDF</strong>, and <strong>EPUB 3</strong> publishing with a multi-file Book Binder, Kovrek Live Scribe, AES-256 vaults, and 7 liquid-glass themes.
+        </p>
+        <div class="cta-row">
+          <a id="dl-setup" class="btn btn-primary" href="https://github.com/RenegadeImmortal-777/velum-studio/releases/latest/download/VelumStudio-Setup.exe">Download Windows Setup (.exe)</a>
+          <a id="dl-zip" class="btn btn-ghost" href="https://github.com/RenegadeImmortal-777/velum-studio/releases/latest/download/VelumStudio-Portable.zip">Portable Edition (.zip)</a>
+        </div>
+        <div class="meta-strip">
+          <span>✓ 100% Free Forever</span>
+          <span>✓ No Subscription</span>
+          <span>✓ Zero Telemetry</span>
+          <span>✓ Permission-Gated Self-Updater</span>
+        </div>
+      </div>
+      <img class="hero-art" src="./velum-phoenix-hero.png" alt="VELUM Studio Phoenix Artwork" />
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Universal .docx, PDF &amp; EPUB 3</h3>
+        <p>Open and save Microsoft Word files, print natively to PDF or physical printers, and compile multi-chapter books into spec-compliant EPUB 3 e-books.</p>
+      </div>
+      <div class="card">
+        <h3>Kovrek Live Scribe &amp; Deep Sanitizer</h3>
+        <p>Scrub invisible Unicode markers, Word/PDF tofu glyphs, and hidden placeholders, then auto-type clean prose into your document over your chosen duration.</p>
+      </div>
+      <div class="card">
+        <h3>Instant Snippets &amp; Live Diagrams</h3>
+        <p>Expand custom <code>;trigger</code> checklists as you type, generate crisp offline SVG flowcharts, and recalculate <code>=SUM()</code> / <code>=AVG()</code> table formulas natively.</p>
+      </div>
+      <div class="card">
+        <h3>[[Wiki-Links]] &amp; Book Binder</h3>
+        <p>Cross-link open tabs with automatic Backlinks, keep a persistent Research Scratchpad, and compile entire project folders into one finished manuscript.</p>
+      </div>
+      <div class="card">
+        <h3>AES-256 Vaults &amp; Encrypted Readers</h3>
+        <p>Lock sensitive files as <code>.velumx</code> AES-256-GCM vaults or export standalone password-protected interactive HTML readers with dark mode and TOC.</p>
+      </div>
+      <div class="card">
+        <h3>Accounts, PIN Lock &amp; Free Gmail SMTP</h3>
+        <p>Windows-style local/Gmail profiles with optional startup PIN protection and free DPAPI-encrypted direct Gmail sending with automatic <code>.docx</code> attachments.</p>
+      </div>
+    </section>
+
+    <footer>
+      VELUM Studio v2.0.0 · Native C++20 Win32 + Sealed WebView2 · Built for speed, privacy, and craft.
+    </footer>
+  </div>
+
+  <script>
+    // Automatically point download buttons to GitHub Releases when hosted on *.github.io
+    if (location.hostname.endsWith(".github.io")) {
+      const user = location.hostname.split(".")[0];
+      const repo = location.pathname.split("/").filter(Boolean)[0] || "velum-studio";
+      const base = `https://github.com/${user}/${repo}/releases/latest/download`;
+      document.getElementById("dl-setup").href = `${base}/VelumStudio-Setup.exe`;
+      document.getElementById("dl-zip").href = `${base}/VelumStudio-Portable.zip`;
+    }
+  </script>
+</body>
+</html>
